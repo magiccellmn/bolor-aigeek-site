@@ -48,3 +48,21 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .list p{color:var(--muted);margin:6px 0 0;font-size:16px}
 .list time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
 .foot{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+.cta h2{margin:0 0 8px;font-size:24px}
+.cta .cta-sub{font-size:16px;color:var(--muted);margin-bottom:18px}
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.lead-form .full{grid-column:1/-1}
+@media (max-width:600px){.lead-form{grid-template-columns:1fr}}
+.lead-form label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
+.lead-form label b{color:var(--gold);font-weight:500}
+.lead-form input,.lead-form textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;font-size:16px}
+.lead-form textarea{min-height:110px;resize:vertical}
+.lead-form input:focus-visible,.lead-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-form button{font:inherit;border:0;cursor:pointer}
+.lead-form button:disabled{opacity:.6;cursor:default}
+.lead-form .form-note{font-size:13px;color:var(--muted);margin:0}
+.cta .form-status{margin:0;font-size:15px;min-height:1.4em}
+.cta .form-status.is-error{color:#ff8a8a}
+.lead-form.is-sent > :not(.form-status){display:none}
+.lead-form.is-sent .form-status{font-size:18px;color:var(--gold)}

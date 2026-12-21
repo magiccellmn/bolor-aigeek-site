@@ -140,10 +140,24 @@
     </ul>
   </article>
 
-  <aside class="cta">
-    <p>Танай байгууллагын тухай AI юу гэж хариулж байгааг мэдмээр байна уу?</p>
-    <a class="btn" href="mailto:bolor@aigeek.mn">bolor@aigeek.mn</a>
+  <aside class="cta" id="shalgalt">
+    <h2>Танай байгууллагын тухай AI юу гэж хариулж байгааг үнэгүй шалгуулах</h2>
+    <p class="cta-sub">Үйлчлүүлэгч тань асууж болох 5 асуултыг ChatGPT, Gemini, Google AI Mode-оос асууж, хариулт болон иш татсан эх сурвалжийг 1 хуудас дүгнэлт болгон илгээнэ. Үнэ төлбөргүй, ямар нэг үүрэг хүлээхгүй.</p>
+    <form class="lead-form" id="lead-form" novalidate>
+      <div><label for="lf-org">Байгууллагын нэр <b>*</b></label><input id="lf-org" name="org" type="text" autocomplete="organization" required maxlength="200"></div>
+      <div><label for="lf-website">Вэбсайт</label><input id="lf-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.mn" maxlength="300"></div>
+      <div><label for="lf-name">Таны нэр</label><input id="lf-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+      <div><label for="lf-role">Албан тушаал</label><input id="lf-role" name="role" type="text" autocomplete="organization-title" maxlength="120"></div>
+      <div><label for="lf-phone">Утас <b>*</b></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div><label for="lf-email">Имэйл</label><input id="lf-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
+      <div class="full"><label for="lf-questions">Үйлчлүүлэгч тань AI-аас танай салбарын талаар юу гэж асуудаг гэж бодож байна вэ?</label><textarea id="lf-questions" name="questions" maxlength="2000" placeholder="Жишээ: Улаанбаатарт найдвартай ... хаана байдаг вэ?"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="lf-fax">Fax</label><input id="lf-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="form-note full">* Утас эсвэл имэйлийн аль нэг нь заавал. Таны мэдээллийг зөвхөн энэ шалгалтын талаар холбогдоход ашиглана.</p>
+      <div class="full"><button class="btn" type="submit">Үнэгүй шалгалт авах</button></div>
+      <p class="form-status full" role="status" aria-live="polite"></p>
+    </form>
   </aside>
+  <script src="/blog/lead-form.js" defer></script>
 </main>
 
 <footer class="foot"><div class="wrap">© 2026 Даваасүрэнгийн Болорцэцэг · <a href="/">bolor.aigeek.mn</a></div></footer>
