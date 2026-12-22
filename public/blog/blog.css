@@ -66,3 +66,6 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .cta .form-status.is-error{color:#ff8a8a}
 .lead-form.is-sent > :not(.form-status){display:none}
 .lead-form.is-sent .form-status{font-size:18px;color:var(--gold)}
+.hero{margin:0 0 26px}
+.hero img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.hero figcaption{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);margin-top:6px}
