@@ -58,7 +58,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -176,16 +176,16 @@
       <div><label for="lf-website">Вэбсайт</label><input id="lf-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.mn" maxlength="300"></div>
       <div><label for="lf-name">Таны нэр</label><input id="lf-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
       <div><label for="lf-role">Албан тушаал</label><input id="lf-role" name="role" type="text" autocomplete="organization-title" maxlength="120"></div>
-      <div><label for="lf-phone">Утас <b>*</b></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div><label for="lf-phone">Утас</label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
       <div><label for="lf-email">Имэйл</label><input id="lf-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
       <div class="full"><label for="lf-questions">Үйлчлүүлэгч тань AI-аас танай салбарын талаар юу гэж асуудаг гэж бодож байна вэ?</label><textarea id="lf-questions" name="questions" maxlength="2000" placeholder="Жишээ: Улаанбаатарт найдвартай ... хаана байдаг вэ?"></textarea></div>
-      <div class="hp" aria-hidden="true"><label for="lf-fax">Fax</label><input id="lf-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
-      <p class="form-note full">* Утас эсвэл имэйлийн аль нэг нь заавал. Таны мэдээллийг зөвхөн энэ шалгалтын талаар холбогдоход ашиглана.</p>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="lf-fax">Fax</label><input id="lf-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="form-note full">Утас, имэйл хоёрын аль нэгийг заавал бичнэ үү. Таны мэдээллийг зөвхөн энэ шалгалтын талаар холбогдоход ашиглана.</p>
       <div class="full"><button class="btn" type="submit">Үнэгүй шалгалт авах</button></div>
       <p class="form-status full" role="status" aria-live="polite"></p>
     </form>
   </aside>
-  <script src="/blog/lead-form.js" defer></script>
+  <script src="/blog/lead-form.js?v=3" defer></script>
 </main>
 
 <footer class="foot"><div class="wrap">© 2026 Даваасүрэнгийн Болорцэцэг · <a href="/">bolor.aigeek.mn</a></div></footer>

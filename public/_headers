@@ -1,0 +1,4 @@
+/blog/*.css
+  Cache-Control: public, max-age=300
+/blog/*.js
+  Cache-Control: public, max-age=300
