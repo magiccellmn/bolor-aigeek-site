@@ -15,6 +15,7 @@ html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Commissioner",system-ui,sans-serif;font-size:17px;line-height:1.65}
 #space{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #space canvas{position:absolute;inset:0;width:100%;height:100%}
+.nebs{position:absolute;inset:0;transform:translate3d(calc(var(--ox,0)*-34px),calc(var(--oy,0)*-34px),0)}
 .neb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.0;transition:opacity .6s}
 .neb.a{width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:radial-gradient(circle,#7C5CFF 0%,transparent 65%)}
 .neb.b{width:55vmax;height:55vmax;right:-22vmax;top:30vh;background:radial-gradient(circle,#C6F432 0%,transparent 62%)}
@@ -40,7 +41,7 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
 </style>
 </head>
 <body data-bg="1">
-<div id="space" aria-hidden="true"><div class="neb a"></div><div class="neb b"></div><div class="neb c"></div><canvas id="stars"></canvas></div>
+<div id="space" aria-hidden="true"><div class="nebs"><div class="neb a"></div><div class="neb b"></div><div class="neb c"></div></div><canvas id="stars"></canvas></div>
 <main>
   <p class="kicker">&gt;_ AI GEEK · АРЫН ДЭВСГЭРИЙН ТУРШИЛТ</p>
   <h1 id="name">1. Нам гүм одод</h1>
@@ -52,6 +53,7 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
   <div class="card"><h2>Түгээмэл асуулт</h2><p>Жишээ бичвэр. Жишээ бичвэр. Жишээ бичвэр. Жишээ бичвэр. Жишээ бичвэр.</p></div>
 </main>
 <div class="switch" role="group" aria-label="Хувилбар сонгох">
+  <button type="button" id="tilt" aria-pressed="false">3D: утас хөдөлгөхөд дагах</button>
   <button type="button" data-v="1">1. Нам гүм одод</button>
   <button type="button" data-v="2">2. Хязгааргүй аялал</button>
   <button type="button" data-v="3">3. Мананцар</button>
@@ -67,6 +69,10 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
   };
   var c=document.getElementById('stars'),x=c.getContext('2d'),W=0,H=0,D=1,stars=[],mode=1,raf=0,t0=0;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tx=0,ty=0,ox=0,oy=0,tiltOn=false,space=document.getElementById('space');
+  function onTilt(e){if(e.gamma==null||e.beta==null)return;tx=Math.max(-1,Math.min(1,e.gamma/30));ty=Math.max(-1,Math.min(1,(e.beta-45)/30));}
+  function startTilt(){if(tiltOn)return;tiltOn=true;addEventListener('deviceorientation',onTilt);}
+  addEventListener('mousemove',function(e){if(tiltOn&&'ontouchstart' in window)return;tx=(e.clientX/W-.5)*2;ty=(e.clientY/H-.5)*2;});
   function size(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);seed();}
   function seed(){
     var n=Math.round(W*H/(mode===4?9000:(mode===2?3200:4200)));n=Math.max(60,Math.min(n,mode===4?160:420));
@@ -75,10 +81,11 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
   }
   function draw(ts){
     var t=(ts||0)/1000,dt=Math.min(t-t0,.05);t0=t;
+    ox+=(tx-ox)*.08;oy+=(ty-oy)*.08;space.style.setProperty('--ox',ox.toFixed(3));space.style.setProperty('--oy',oy.toFixed(3));
     x.clearRect(0,0,W,H);
     var sy=window.scrollY||0,i,s;
     if(mode===2){
-      var cx=W/2,cy=H/2;
+      var cx=W/2-ox*W*.18,cy=H/2-oy*H*.18;
       for(i=0;i<stars.length;i++){s=stars[i];
         if(!reduce){s.z-=dt*0.045;if(s.z<=0.02){s.z=1;s.x=Math.random()*W;s.y=Math.random()*H;}}
         var k=1/s.z*0.35,px=cx+(s.x-cx)*k,py=cy+(s.y-cy)*k;
@@ -88,23 +95,31 @@ p{margin:0 0 12px}.muted{color:var(--muted)}
     } else if(mode===4){
       for(i=0;i<stars.length;i++){s=stars[i];if(!reduce){s.x+=s.vx;s.y+=s.vy;if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y<0)s.y=H;if(s.y>H)s.y=0;}}
       x.lineWidth=1;
-      for(i=0;i<stars.length;i++){for(var j=i+1;j<stars.length;j++){var dx=stars[i].x-stars[j].x,dy=stars[i].y-stars[j].y,d=dx*dx+dy*dy;if(d<11000){x.strokeStyle='rgba(124,92,255,'+(0.22*(1-d/11000)).toFixed(3)+')';x.beginPath();x.moveTo(stars[i].x,stars[i].y);x.lineTo(stars[j].x,stars[j].y);x.stroke();}}}
-      for(i=0;i<stars.length;i++){s=stars[i];x.fillStyle='rgba('+s.c+',.85)';x.beginPath();x.arc(s.x,s.y,s.r+.3,0,6.28);x.fill();}
+      for(i=0;i<stars.length;i++){for(var j=i+1;j<stars.length;j++){var dx=stars[i].x-stars[j].x,dy=stars[i].y-stars[j].y,d=dx*dx+dy*dy;if(d<11000){x.strokeStyle='rgba(124,92,255,'+(0.22*(1-d/11000)).toFixed(3)+')';x.beginPath();x.moveTo(stars[i].x+ox*(10+stars[i].z*50),stars[i].y+oy*(10+stars[i].z*50));x.lineTo(stars[j].x+ox*(10+stars[j].z*50),stars[j].y+oy*(10+stars[j].z*50));x.stroke();}}}
+      for(i=0;i<stars.length;i++){s=stars[i];x.fillStyle='rgba('+s.c+',.85)';x.beginPath();x.arc(s.x+ox*(10+s.z*50),s.y+oy*(10+s.z*50),s.r+.3,0,6.28);x.fill();}
     } else {
       for(i=0;i<stars.length;i++){s=stars[i];
         var y=(s.y-sy*(0.05+s.z*0.18))%H;if(y<0)y+=H;
         var tw=reduce?0.75:0.55+0.45*Math.sin(t*(0.6+s.z)+s.p);
-        x.fillStyle='rgba('+s.c+','+(tw*(0.35+s.z*0.65)).toFixed(2)+')';x.beginPath();x.arc(s.x,y,s.r*(0.6+s.z*0.7),0,6.28);x.fill();}
+        x.fillStyle='rgba('+s.c+','+(tw*(0.35+s.z*0.65)).toFixed(2)+')';var sx=(s.x+ox*(8+s.z*60))%W;if(sx<0)sx+=W;y=(y+oy*(8+s.z*60))%H;if(y<0)y+=H;x.beginPath();x.arc(sx,y,s.r*(0.6+s.z*0.7),0,6.28);x.fill();}
     }
-    if(!reduce||mode===1||mode===3)raf=requestAnimationFrame(draw);
+    raf=requestAnimationFrame(draw);
   }
   function set(v){
     mode=v;document.body.setAttribute('data-bg',v);
     document.getElementById('name').textContent=INFO[v][0];document.getElementById('desc').textContent=INFO[v][1];
-    var bs=document.querySelectorAll('.switch button');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(+bs[i].getAttribute('data-v')===v));
+    var bs=document.querySelectorAll('.switch button[data-v]');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(+bs[i].getAttribute('data-v')===v));
     seed();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
   }
-  document.querySelector('.switch').addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.getAttribute('data-v'));});
+  document.querySelector('.switch').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)set(+b.getAttribute('data-v'));});
+  var tb=document.getElementById('tilt');
+  tb.addEventListener('click',function(){
+    function ok(){startTilt();tb.setAttribute('aria-pressed','true');tb.textContent='3D асаалттай: утсаа хазайлгаж үз';}
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')ok();else tb.textContent='3D: зөвшөөрөл өгөөгүй';}).catch(function(){tb.textContent='3D: энэ хөтөч дэмжихгүй';});
+    } else if(window.DeviceOrientationEvent){ok();}
+    else{tb.textContent='3D: энэ төхөөрөмж дэмжихгүй';}
+  });
   addEventListener('resize',size);
   document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(draw);});
   size();var m=/[?&]bg=([1-4])/.exec(location.search);set(m?+m[1]:1);
