@@ -214,7 +214,7 @@ html[lang="mn"] .en, html[lang="en"] .mn{display:none!important}
 .hero::before{content:"";position:absolute;inset:0;background:
   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,
   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,var(--navy);}
-.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(124,92,255,.35)}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(124,92,255,.35);pointer-events:none}
 .hero .top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 0 0}
 .wordmark{display:inline-flex;align-items:baseline;gap:8px;border:2px solid var(--on-navy);padding:4px 10px;box-shadow:5px 5px 0 var(--vio);text-decoration:none;color:var(--on-navy)}
 .wordmark i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--gold)}
@@ -327,16 +327,40 @@ h2{font-family:"Oswald","Commissioner",sans-serif;font-weight:600;font-size:clam
 a.xl{color:var(--gold);text-decoration:none;border-bottom:1px solid currentColor}
 a.xl:hover{border-bottom-width:2px}
 
-.contact{background:var(--navy);color:var(--on-navy);border-radius:18px;padding:44px 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
-.contact::after{content:"";position:absolute;right:-90px;bottom:-140px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(124,92,255,.35)}
-.contact h2{margin:0 0 10px;color:var(--on-navy)}
-.contact p{margin:0;color:var(--on-navy-muted);max-width:40ch}
-.cta{display:flex;flex-direction:column;gap:12px;position:relative}
-.cta a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;padding:14px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.22);color:var(--on-navy);transition:background .15s,border-color .15s}
-.cta a:hover{border-color:var(--gold);background:rgba(255,255,255,.05)}
-.cta a.primary{background:var(--gold);color:#111214;border-color:var(--gold)}
-.cta a .ico{color:currentColor}
-@media (max-width:700px){.contact{grid-template-columns:1fr;padding:34px 24px}}
+.contact{background:var(--navy);color:var(--on-navy);border-radius:18px;padding:44px 40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.contact::after{content:"";position:absolute;left:-120px;bottom:-170px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(124,92,255,.35);pointer-events:none}
+.contact .offer{position:relative;z-index:1}
+.contact h2{margin:0 0 12px;color:var(--on-navy)}
+.contact p{margin:0;color:var(--on-navy-muted);max-width:46ch}
+.contact .kicker{color:var(--gold);margin:0 0 10px}
+.steps{list-style:none;counter-reset:step;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:step;display:flex;align-items:center;gap:12px;color:var(--on-navy)}
+.steps li::before{content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
+.direct{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.direct p{font-size:14.5px}
+.direct-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:12px}
+.direct-links a{display:inline-flex;align-items:center;gap:8px;color:var(--on-navy);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+.direct-links a .ico{color:var(--gold)}
+.direct-links a:hover{color:var(--gold)}
+.lead-form{position:relative;z-index:1;background:var(--navy-2);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+.lead-form .full{grid-column:1/-1}
+.lead-form label{display:block;font-size:14px;color:var(--on-navy-muted);margin-bottom:5px}
+.lead-form label b{color:var(--gold);font-weight:500}
+.lead-form input{width:100%;background:var(--navy);color:var(--on-navy);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:11px 12px;font:inherit;font-size:16px}
+.lead-form input::placeholder{color:#6d737e}
+.lead-form input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-form button{width:100%;font:inherit;font-weight:700;font-size:17px;border:0;cursor:pointer;background:var(--gold);color:#111214;border-radius:10px;padding:15px 18px;transition:filter .15s}
+.lead-form button:hover{filter:brightness(1.07)}
+.lead-form button:disabled{opacity:.6;cursor:default}
+.lead-form .form-note{font-size:13px;max-width:none}
+.lead-form .form-status{font-size:15px;min-height:1.4em;max-width:none;color:var(--on-navy)}
+.lead-form .form-status:empty{display:none}
+.lead-form .form-status.is-error{color:#ff8a8a}
+.lead-form.is-sent > :not(.form-status){display:none}
+.lead-form.is-sent .form-status{font-size:18px;color:var(--gold)}
+@media (max-width:820px){.contact{display:flex;flex-direction:column;padding:34px 22px;gap:0}.contact .offer{display:contents}.contact .offer>*{position:relative;z-index:1}.lead-form{order:2;margin-top:26px}.direct{order:3}}
+@media (max-width:420px){.lead-form{grid-template-columns:1fr;padding:18px}}
 
 footer{padding:28px 0 44px;color:var(--muted);font-size:14.5px;text-align:center}
 .edu .verify{display:inline-block;margin-top:8px;font-size:14.5px;color:var(--gold);text-decoration:none;border-bottom:1px solid currentColor}
@@ -473,20 +497,41 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14.5px;text-align:center
 
   <section id="contact"><div class="wrap">
     <div class="contact">
-      <div>
-        <h2><span class="mn">Хамтран ажиллах уу?</span><span class="en">Let’s work together</span></h2>
-        <p><span class="mn">Сургалтын захиалга, түншлэл, кино төслийн талаар холбогдоорой.</span><span class="en">Get in touch about training, partnerships or film projects.</span></p>
+      <div class="offer">
+        <p class="kicker"><span class="mn">ҮНЭГҮЙ AI ШАЛГАЛТ</span><span class="en">FREE AI CHECK</span></p>
+        <h2><span class="mn">AI танай байгууллагын тухай юу гэж хариулж байна вэ?</span><span class="en">What does AI say about your organisation?</span></h2>
+        <p><span class="mn">Үйлчлүүлэгч тань асууж болох 5 асуултыг ChatGPT, Gemini, Google AI Mode-оос асууж, хариулт болон иш татсан эх сурвалжийг 1 хуудас дүгнэлт болгон илгээнэ. Үнэ төлбөргүй, ямар нэг үүрэг хүлээхгүй.</span><span class="en">I ask ChatGPT, Gemini and Google AI Mode 5 questions your customers might ask, and send you a one-page summary of the answers and the sources they cite. Free, with no obligation.</span></p>
+        <ol class="steps">
+          <li><span class="mn">Хүсэлтээ илгээнэ. 1 минут болно.</span><span class="en">Send the request. It takes a minute.</span></li>
+          <li><span class="mn">Би 5 асуултыг 3 AI-аас асууна.</span><span class="en">I ask three AI tools the 5 questions.</span></li>
+          <li><span class="mn">Та 1 хуудас дүгнэлт авна.</span><span class="en">You get a one-page summary.</span></li>
+        </ol>
+        <div class="direct">
+          <p><span class="mn">Workshop, түншлэл, кино төслийн талаар шууд холбогдоорой:</span><span class="en">For workshops, partnerships or film projects, contact me directly:</span></p>
+          <div class="direct-links">
+            <a href="tel:+97699079099"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+976 9907 9099</a>
+            <a href="mailto:bolor@aigeek.mn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>bolor@aigeek.mn</a>
+            <a href="https://www.linkedin.com/in/bolortsetseg-davaasuren-2a7061421" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>LinkedIn</a>
+            <a href="https://www.facebook.com/aigeek.mn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook · AI Geek</a>
+          </div>
+        </div>
       </div>
-      <div class="cta">
-        <a class="primary" href="tel:+97699079099"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+976 9907 9099</a>
-        <a href="mailto:bolor@aigeek.mn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>bolor@aigeek.mn</a>
-        <a href="https://www.linkedin.com/in/bolortsetseg-davaasuren-2a7061421" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>LinkedIn</a>
-        <a href="https://www.facebook.com/igeneticsmongolia" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook · AI Geek</a>
-      </div>
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="full"><label for="lf-org"><span class="mn">Байгууллагын нэр</span><span class="en">Organisation</span> <b>*</b></label><input id="lf-org" name="org" type="text" autocomplete="organization" required maxlength="200"></div>
+        <div class="full"><label for="lf-website"><span class="mn">Вэбсайт</span><span class="en">Website</span></label><input id="lf-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.mn" maxlength="300"></div>
+        <div class="full"><label for="lf-name"><span class="mn">Таны нэр</span><span class="en">Your name</span></label><input id="lf-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+        <div><label for="lf-phone"><span class="mn">Утас</span><span class="en">Phone</span></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div><label for="lf-email"><span class="mn">Имэйл</span><span class="en">Email</span></label><input id="lf-email" name="email" type="email" autocomplete="email" maxlength="200"></div>
+        <div class="hp" aria-hidden="true"><label for="lf-fax">Fax</label><input id="lf-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="form-note full"><span class="mn">Утас, имэйл хоёрын аль нэгийг заавал бичнэ үү. Таны мэдээллийг зөвхөн энэ шалгалтын талаар холбогдоход ашиглана.</span><span class="en">Please give a phone number or an email. Your details are used only to contact you about this check.</span></p>
+        <div class="full"><button type="submit"><span class="mn">Үнэгүй шалгалт авах</span><span class="en">Get the free check</span></button></div>
+        <p class="form-status full" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div></section>
 </main>
 <footer><div class="wrap">© 2026 <span class="mn">Даваасүрэнгийн Болорцэцэг</span><span class="en">Bolortsetseg Davaasuren</span></div></footer>
+<script src="/blog/lead-form.js?v=4" defer></script>
 
 <script>
 (function(){
