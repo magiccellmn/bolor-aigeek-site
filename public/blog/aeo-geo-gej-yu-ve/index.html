@@ -25,7 +25,7 @@
 "headline": "ChatGPT танай компанийг мэдэх үү? AEO, GEO гэж юу вэ",
 "inLanguage": "mn",
 "datePublished": "2026-12-22",
-"dateModified": "2026-12-22",
+"dateModified": "2026-12-23",
 "author": {"@id": "https://bolor.aigeek.mn/#person"},
 "publisher": {"@id": "https://bolor.aigeek.mn/#aigeek"},
 "mainEntityOfPage": "https://bolor.aigeek.mn/blog/aeo-geo-gej-yu-ve/",
@@ -151,6 +151,43 @@
       <li><strong>Асуултад шууд хариулсан агуулга бич.</strong> Үйлчлүүлэгчийн бодит асуултыг гарчиг болгож, эхний өгүүлбэрт хариултаа өг. Өөрийн туршлага, тоо, жишээг нэм.</li>
       <li><strong>Сар бүр дахин хэмж.</strong> Нэг удаагийн хариултаар дүгнэхгүй, чиглэлийг ажигла.</li>
     </ol>
+
+    <h3>Танайх хэдийг нь хийсэн бэ?</h3>
+    <p>Хийсэн алхмаа тэмдэглээрэй. Дараагийн алхмыг доор харуулна.</p>
+    <style>
+    .selfcheck{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:20px;margin:18px 0 26px}
+    .selfcheck label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+    .selfcheck label:last-of-type{border-bottom:0}
+    .selfcheck input{width:20px;height:20px;margin-top:4px;accent-color:var(--gold);flex:none}
+    .selfcheck input:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+    .selfcheck-out{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 6px 6px 0}
+    .selfcheck-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+    </style>
+    <div class="selfcheck" id="selfcheck">
+      <label><input type="checkbox" data-next="Үйлчлүүлэгч тань асууж болох 5 асуултыг 2–3 AI-аас асууж, хариултыг тэмдэглэ."> <span>AI-аас байгууллагынхаа тухай асууж, хариултыг тэмдэглэсэн</span></label>
+      <label><input type="checkbox" data-next="Сайтынхаа /robots.txt болон хамгаалалтын тохиргоо AI-ийн crawler-ийг хаагаагүйг шалга."> <span>Сайт AI-ийн crawler-т нээлттэйг шалгасан</span></label>
+      <label><input type="checkbox" data-next="Нэр, үйлчилгээ, хаяг, туршлагын жилээ сайт, LinkedIn, Facebook, лавлахуудад адил болго."> <span>Баримтаа бүх газарт нэг мөр болгосон</span></label>
+      <label><input type="checkbox" data-next="Үйлчлүүлэгчийн бодит асуултыг гарчиг болгосон, эхний өгүүлбэрт хариулсан хуудас бич."> <span>Асуултад шууд хариулсан агуулгатай</span></label>
+      <label><input type="checkbox" data-next="Сар бүр ижил асуултаар дахин хэмжих өдрөө товло."> <span>Сар бүр дахин хэмждэг</span></label>
+      <p class="selfcheck-out" id="selfcheck-out" role="status" aria-live="polite"></p>
+      <p class="selfcheck-note">Энэ бол оноо биш, таны өөрийн тэмдэглэл. Хөтөч дээр л ажиллана, хаашаа ч илгээгдэхгүй.</p>
+    </div>
+    <script>
+    (function(){
+      var box=document.getElementById('selfcheck'),out=document.getElementById('selfcheck-out'),cs=box.querySelectorAll('input[type=checkbox]');
+      function render(){
+        var done=0,next='';
+        for(var i=0;i<cs.length;i++){if(cs[i].checked){done++;}else if(!next){next=cs[i].getAttribute('data-next');}}
+        out.textContent='';
+        var b=document.createElement('strong');b.textContent='5 алхмаас '+done+'-г хийсэн. ';out.appendChild(b);
+        if(next){out.appendChild(document.createTextNode('Дараагийн алхам: '+next+' '));}
+        else{out.appendChild(document.createTextNode('Суурь бэлэн байна. Одоо AI яг юу гэж хариулж байгааг хөндлөнгөөс шалгуулах цаг. '));}
+        var a=document.createElement('a');a.href='#shalgalt';a.textContent='Үнэгүй шалгалт авах';out.appendChild(a);
+      }
+      for(var i=0;i<cs.length;i++){cs[i].addEventListener('change',render);}
+      render();
+    })();
+    </script>
 
     <h2>Түгээмэл асуулт</h2>
     <h3>AEO, GEO хийхийн тулд SEO-гоо орхих уу?</h3>
