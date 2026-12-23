@@ -110,7 +110,54 @@
     <p>Үйлчлүүлэгч тань яг ийм асуултыг AI-аас асууж байж магадгүй. Хариултыг нь та хараагүй бол юуг засахаа мэдэхгүй. Би асууж үзээгүй бол сайт маань иш татагддаггүйг мэдэхгүй байх байлаа.</p>
 
     <h2>Та өөрөө давтах 5 асуулт</h2>
-    <p>Хаалтан дахь хэсгийг өөрийнхөөр солино.</p>
+    <p>Доорх талбарт байгууллагынхаа мэдээллийг бичвэл 5 асуулт танайд тааруулан бэлэн болно. Хуулаад AI-д шууд тавиарай.</p>
+    <style>
+    .qgen{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:20px;margin:18px 0 26px}
+    .qgen-in{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:640px){.qgen-in{grid-template-columns:1fr}}
+    .qgen label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
+    .qgen input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;font-size:16px}
+    .qgen input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+    .qgen ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+    .qgen li{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+    .qgen li span{flex:1;min-width:0;overflow-wrap:anywhere}
+    .qgen button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;background:var(--gold);color:#111214;white-space:nowrap}
+    .qgen button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+    .qgen-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+    </style>
+    <div class="qgen" id="qgen">
+      <div class="qgen-in">
+        <div><label for="qg-org">Байгууллагын нэр</label><input id="qg-org" type="text" autocomplete="organization" maxlength="120" placeholder="Жишээ: Номин Трейд"></div>
+        <div><label for="qg-svc">Үйлчилгээ, бүтээгдэхүүн</label><input id="qg-svc" type="text" maxlength="120" placeholder="Жишээ: барилгын засвар"></div>
+        <div><label for="qg-comp">Өрсөлдөгч (заавал биш)</label><input id="qg-comp" type="text" maxlength="120"></div>
+      </div>
+      <ol id="qg-out" aria-live="polite"></ol>
+      <p class="qgen-note">Таны бичсэн зүйл зөвхөн таны хөтөч дээр ажиллана, хаашаа ч илгээгдэхгүй. Хариултыг бид шалгаж 1 хуудас дүгнэлт болгоё гэвэл <a href="#shalgalt">үнэгүй шалгалтын хүсэлт</a> илгээгээрэй.</p>
+    </div>
+    <script>
+    (function(){
+      var org=document.getElementById('qg-org'),svc=document.getElementById('qg-svc'),comp=document.getElementById('qg-comp'),out=document.getElementById('qg-out');
+      function v(el,fb){var t=el.value.trim();return t||fb;}
+      function render(){
+        var o=v(org,'[Компанийн нэр]'),s=v(svc,'[үйлчилгээ]'),c=v(comp,'[өрсөлдөгч]');
+        var qs=[o+' гэж ямар компани вэ? Юу хийдэг вэ?','Монголд '+s+' үзүүлдэг найдвартай компаниуд аль вэ?',o+' ба '+c+' хоёрын ялгаа юу вэ?','Монголд '+s+'-ний үнэ хэд орчим вэ?',o+' хаана байрладаг вэ, хэрхэн холбогдох вэ?'];
+        out.textContent='';
+        qs.forEach(function(q){
+          var li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('button');
+          sp.textContent=q;b.type='button';b.textContent='Хуулах';
+          b.addEventListener('click',function(){
+            var done=function(){b.textContent='Хуулсан';setTimeout(function(){b.textContent='Хуулах';},1500);};
+            if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(done,function(){});}
+            else{var r=document.createRange();r.selectNodeContents(sp);var se=getSelection();se.removeAllRanges();se.addRange(r);try{document.execCommand('copy');done();}catch(e){}}
+          });
+          li.appendChild(sp);li.appendChild(b);out.appendChild(li);
+        });
+      }
+      [org,svc,comp].forEach(function(el){el.addEventListener('input',render);});
+      render();
+    })();
+    </script>
+    <p>Асуулт бүр юуг шалгадгийг доорх хүснэгтээс харна уу.</p>
     <div class="table-scroll">
     <table>
       <thead><tr><th>№</th><th>Асуулт</th><th>Юуг шалгах вэ</th></tr></thead>
