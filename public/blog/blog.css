@@ -72,3 +72,14 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .shot{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 10px 0;overflow:hidden}
 .shot img{display:block;max-width:100%;height:auto;margin:0 auto}
 .shot figcaption{background:var(--surface);color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:11px;margin:10px -10px 0;padding:7px 12px}
+.share-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+.share-bar-end{margin:8px 0 0}
+.share-label{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.share-btn{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none;line-height:1.4}
+article a.share-btn{color:var(--ink)}
+.share-btn:hover{border-color:var(--gold);color:var(--gold)}
+.share-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.share-hint{margin:36px 0 0;font-size:15px;color:var(--muted)}
+.quote-pop{position:absolute;z-index:50;font:inherit;font-size:14px;font-weight:600;background:var(--gold);color:#111214;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);white-space:nowrap}
+.quote-pop[hidden]{display:none}
+.quote-pop:focus-visible{outline:3px solid var(--vio);outline-offset:2px}

@@ -260,6 +260,16 @@ nav.tabs a:hover,nav.tabs a.on{color:var(--on-navy);border-color:var(--gold)}
 /* ---------- Sections ---------- */
 section{padding:60px 0}
 section+section{border-top:1px solid var(--line)}
+.posts{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 24px 14px;margin:0 -24px;scroll-padding:0 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.post-card{flex:0 0 min(78vw,340px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.post-card:hover{border-color:var(--gold)}
+.post-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.post-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
+.post-card .pc-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.post-card time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--gold)}
+.post-card b{font-family:"Commissioner",sans-serif;font-weight:600;font-size:18px;line-height:1.35}
+.post-card.more{align-items:center;justify-content:center;flex:0 0 min(50vw,200px);font-weight:600;color:var(--gold);min-height:180px}
+.posts-hint{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);margin:10px 0 0}
 .sec-h{display:flex;align-items:baseline;gap:18px;margin:0 0 28px}
 h2{font-family:"Oswald","Commissioner",sans-serif;font-weight:600;font-size:clamp(25px,3.4vw,33px);line-height:1.2;margin:0;flex:none}
 .sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent 70%)}
@@ -397,6 +407,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14.5px;text-align:center
   </div>
   <nav class="tabs" aria-label="Хэсгүүд">
     <div class="wrap">
+      <a href="#articles"><span class="mn">Нийтлэл</span><span class="en">Articles</span></a>
       <a href="#about"><span class="mn">Товч танилцуулга</span><span class="en">About</span></a>
       <a href="#expertise"><span class="mn">Мэргэшлийн чиглэл</span><span class="en">Expertise</span></a>
       <a href="#services"><span class="mn">Үйлчилгээ</span><span class="en">Services</span></a>
@@ -405,13 +416,28 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14.5px;text-align:center
       <a href="#education"><span class="mn">Боловсрол</span><span class="en">Education</span></a>
       <a href="#partners"><span class="mn">Хамтрал</span><span class="en">Partners</span></a>
       <a href="#faq"><span class="mn">Түгээмэл асуулт</span><span class="en">FAQ</span></a>
-      <a href="/blog/"><span class="mn">Нийтлэл</span><span class="en">Articles</span></a>
       <a href="#contact"><span class="mn">Холбогдох</span><span class="en">Contact</span></a>
     </div>
   </nav>
 </header>
 
 <main>
+  <section id="articles"><div class="wrap">
+    <div class="sec-h"><h2><span class="mn">Нийтлэл</span><span class="en">Articles</span></h2></div>
+    <div class="posts" tabindex="0" role="region" aria-label="Нийтлэлүүд">
+      <a class="post-card" href="/blog/3-ai-aas-asuulaa/">
+        <img src="/blog/img/3-ai-aas-asuulaa.jpg" width="1600" height="900" loading="lazy" alt="">
+        <span class="pc-body"><time datetime="2026-12-23">2026-12-23</time><b>Би өөрийнхөө тухай 3 AI-аас асуулаа: 6 удаа таньсан ч сайтыг минь нэг ч удаа иш татаагүй</b></span>
+      </a>
+      <a class="post-card" href="/blog/aeo-geo-gej-yu-ve/">
+        <img src="/blog/img/aeo-geo-gej-yu-ve.jpg" width="1600" height="900" loading="lazy" alt="">
+        <span class="pc-body"><time datetime="2026-12-22">2026-12-22</time><b>ChatGPT танай компанийг мэдэх үү? AEO, GEO гэж юу вэ</b></span>
+      </a>
+      <a class="post-card more" href="/blog/"><span class="mn">Бүх нийтлэл →</span><span class="en">All articles →</span></a>
+    </div>
+    <p class="posts-hint"><span class="mn">← Хажуу тийш шударч үзнэ үү →</span><span class="en">← Swipe to see more →</span></p>
+  </div></section>
+
   <section id="about"><div class="wrap">
     <div class="sec-h"><h2><span class="mn">Товч танилцуулга</span><span class="en">About</span></h2></div>
     <p class="lead"><span class="mn">Маркетинг, борлуулалт болон <i>AI-д суурилсан</i> маркетингийн ажлын арга барилыг байгууллага, мэргэжилтнүүдэд заадаг сургагч багш, зөвлөх.</span><span class="en">A trainer and consultant who teaches organisations and professionals marketing, sales and <i>AI-powered</i> ways of working.</span></p>
