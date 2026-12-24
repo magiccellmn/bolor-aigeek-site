@@ -15,15 +15,15 @@
     "void main(){float k=clamp(build*1.7-s.x*.7,0.,1.);k=k*k*(3.-2.*k);" +
     "vec3 q=mix(vec3((s.y-.5)*3.,(s.z-.5)*2.4-(1.-k)*.4,(s.x-.5)*2.),p,k);" +
     "q.y+=sin(t*.8)*.012;" +
-    "float band=step(abs(p.y-gl1),.035);q.x+=band*.07*sin(t*90.);" +
+    
     "float c=cos(yaw),n=sin(yaw);q=vec3(q.x*c+q.z*n,q.y,-q.x*n+q.z*c);" +
     "c=cos(pitch);n=sin(pitch);q=vec3(q.x,q.y*c-q.z*n,q.y*n+q.z*c);" +
     "float z=2.7-q.z;gl_Position=vec4(q.x*4.9/asp,q.y*4.9+.05*z,0.,z);" +
-    "float scan=fract(t*.16);float sl=smoothstep(.05,0.,abs(p.y+.5-(1.-scan)));" +
-    "vb=(s.w*.8+sl*.9)*(.35+.65*k);vd=p.z;gl_PointSize=size*(.7+s.w*.9+sl)*2.7/z;}";
+    "float sl=pow(max(0.,sin(t*1.6+s.y*40.)),24.)*step(.955,s.z);" +
+    "vb=(pow(s.w,1.7)*.95+sl*1.1)*(.3+.7*k);vd=p.z;gl_PointSize=size*(1.05+sl*1.6)*2.7/z;}";
   var FS = "precision mediump float;varying float vb;varying float vd;" +
-    "void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.05,length(d))*vb;" +
-    "vec3 col=mix(vec3(.49,.36,1.),vec3(.78,.96,.2),clamp(vd*2.2+.5,0.,1.));col=mix(col,vec3(1.),clamp(vb-1.,0.,.8));" +
+    "void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,0.,length(d))*vb;" +
+    "vec3 col=mix(vec3(.62,.5,1.),vec3(1.,.72,.8),clamp(vd*2.4+.55,0.,1.));col=mix(col,vec3(1.,.97,.85),clamp(vb*1.3-.25,0.,.85));" +
     "gl_FragColor=vec4(col*a,a);}";
 
   function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
@@ -39,11 +39,11 @@
       i = (y * w + x) * 4;
       if (px[i + 2] < 120) continue;
       var d = px[i] / 255, b = px[i + 1] / 255;
-      var ring = (y % 4 === 0) ? .22 : 0;                       // contour rings show the form as it turns
-      if (!ring && rnd() > b * 2.2 + .12) continue;
+      var ring = 0;                       // contour rings show the form as it turns
+      
       // mirrored in x so the twin faces Bolor
       pos.push(-((x + rnd() - .5) / w - .5) * (w / h), .5 - (y + rnd() - .5) / h, (d - .55) * .5);
-      seed.push(rnd(), rnd(), rnd(), Math.min(1, b * .85 + ring + .06));
+      seed.push(rnd(), rnd(), rnd(), b);
     }
     var n = pos.length / 3;
     var pr = gl.createProgram();
@@ -86,13 +86,13 @@
       raf = 0;
       var t = (now - t0) / 1000;
       mx += (tx - mx) * .06; my += (ty - my) * .06;
-      var cyc = t % 7, g = (cyc > 6.3 && cyc < 6.75 && !still) ? (.5 - ((cyc * 3.1) % 1)) : 9;
+      var g = 9;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(U.t, still ? 0 : t);
       gl.uniform1f(U.build, still ? 1 : Math.min(1, t / 2.8));
       gl.uniform1f(U.asp, W / H);
       gl.uniform1f(U.size, H / 215);
-      gl.uniform1f(U.yaw, still ? -.2 : -.12 + Math.sin(t * .5) * .3 + mx * .8);
+      gl.uniform1f(U.yaw, still ? -.2 : -.1 + Math.sin(t * .45) * .2 + mx * .6);
       gl.uniform1f(U.pitch, still ? 0 : Math.sin(t * .3) * .05 + my * .35);
       gl.uniform1f(U.gl1, g);
       gl.drawArrays(gl.POINTS, 0, n);
