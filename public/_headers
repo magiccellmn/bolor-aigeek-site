@@ -2,3 +2,6 @@
   Cache-Control: public, max-age=300
 /blog/*.js
   Cache-Control: public, max-age=300
+/shared/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
