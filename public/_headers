@@ -10,3 +10,6 @@
   Cache-Control: public, max-age=300
 /js/hero-fx.js
   Cache-Control: public, max-age=300
+
+/js/hero-twin3d.js
+  Cache-Control: public, max-age=86400
