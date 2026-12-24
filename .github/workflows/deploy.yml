@@ -5,6 +5,7 @@ on:
     branches: ["**"]
     paths:
       - "public/**"
+      - "functions/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
