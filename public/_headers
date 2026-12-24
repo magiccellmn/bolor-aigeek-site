@@ -2,3 +2,7 @@
   Cache-Control: public, max-age=300
 /blog/*.js
   Cache-Control: public, max-age=300
+/club/*.css
+  Cache-Control: public, max-age=300
+/club/*.js
+  Cache-Control: public, max-age=300
