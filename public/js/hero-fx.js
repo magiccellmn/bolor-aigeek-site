@@ -1,4 +1,4 @@
-// Home hero: 3D tilt + cursor spotlight, and the typed terminal line. Decorative only.
+// Home hero: depth parallax + cursor spotlight, and the typed terminal line. Decorative only.
 (function () {
   var hero = document.querySelector(".hero");
   if (!hero) return;
@@ -33,7 +33,7 @@
 
   // ---- Tilt + spotlight (mouse only) ----
   if (reduce || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var card = hero.querySelector(".card3d"), photo = hero.querySelector(".photo"), raf = 0, ev = null;
+  var raf = 0, ev = null;
   function apply() {
     raf = 0;
     var r = hero.getBoundingClientRect();
@@ -42,17 +42,8 @@
     hero.style.setProperty("--my", (y * 100).toFixed(1) + "%");
     hero.style.setProperty("--px", ((x - .5) * 20).toFixed(1) + "px");
     hero.style.setProperty("--py", ((y - .5) * 20).toFixed(1) + "px");
-    if (card) {
-      var c = card.getBoundingClientRect();
-      var dx = Math.max(-1, Math.min(1, (ev.clientX - (c.left + c.width / 2)) / 420));
-      var dy = Math.max(-1, Math.min(1, (ev.clientY - (c.top + c.height / 2)) / 320));
-      hero.style.setProperty("--ry", (dx * 14).toFixed(2) + "deg");
-      hero.style.setProperty("--rx", (-dy * 12).toFixed(2) + "deg");
-      if (photo) {
-        photo.style.setProperty("--gx", (50 + dx * 45).toFixed(0) + "%");
-        photo.style.setProperty("--gy", (40 + dy * 45).toFixed(0) + "%");
-      }
-    }
+    hero.style.setProperty("--ry", ((x - .5) * 16).toFixed(2) + "deg");
+    hero.style.setProperty("--rx", (-(y - .5) * 10).toFixed(2) + "deg");
   }
   hero.addEventListener("pointermove", function (e) { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
   hero.addEventListener("pointerleave", function () {
