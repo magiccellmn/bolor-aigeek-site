@@ -11,3 +11,6 @@
 /js/hero-fx.js
   Cache-Control: public, max-age=300
 
+
+/js/particle-reveal.js
+  Cache-Control: public, max-age=300
