@@ -34,15 +34,18 @@
 .lay img{display:block;height:100%;width:auto}
 .lay.human{left:0;transform:translate3d(calc(var(--px)*1.4),calc(var(--py)*.7),0) rotateY(calc(var(--ry)*.35))}
 .lay.twin{right:0;transform-origin:60% 50%;transform:translate3d(calc(var(--px)*-2.2),calc(var(--py)*-1),0) rotateY(calc(var(--ry)*1.6 - 6deg)) rotateX(calc(var(--rx)*.6))}
+.twin img{filter:drop-shadow(0 0 10px rgba(198,244,50,.55)) drop-shadow(0 0 26px rgba(124,92,255,.5))}
+.twin .t1,.twin .t2{position:absolute;left:0;top:0;opacity:0;mix-blend-mode:screen}
+.twin .t1{filter:hue-rotate(70deg) saturate(2)}
+.twin .t2{filter:hue-rotate(-60deg) saturate(2)}
+.beam{position:absolute;left:-6%;right:-6%;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold) 25%,#fff 50%,var(--gold) 75%,transparent);box-shadow:0 0 22px 5px rgba(198,244,50,.55);opacity:0}
 .tagl{position:absolute;top:13%;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--gold);white-space:nowrap;padding:4px 9px;border:1px solid rgba(198,244,50,.45);border-radius:4px;background:rgba(11,12,14,.55)}
 .human .tagl{left:72%;color:#fff;border-color:rgba(255,255,255,.4)}
+.twin .tagl{right:74%}
 .link{position:absolute;left:35%;right:33%;top:68%;height:14px;display:flex;justify-content:space-between;align-items:center}
 .link::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(198,244,50,.5),rgba(124,92,255,.6),transparent)}
 .link i{position:relative;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px 4px rgba(198,244,50,.6)}
 .link b{position:absolute;top:50%;left:0;width:34px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0}
-.lay.twin{aspect-ratio:4/5}
-.turn{width:100%;height:100%;background:url(/img/hero-twin-turn.webp?v=2) 0 0/900% 400% no-repeat;filter:drop-shadow(0 0 14px rgba(124,92,255,.65)) drop-shadow(0 0 38px rgba(198,244,50,.22))}
-.twin .tagl{right:auto;left:-4%}
 .lead-text{position:relative;margin-top:clamp(-150px,-11vw,-40px)}
 .hero .reach{justify-content:center}
 .fx-orbits{display:none}
@@ -79,14 +82,22 @@
   .fx-orbits b:nth-child(1){animation:fx-spin 26s linear infinite}
   .fx-orbits b:nth-child(2){animation:fx-spin 18s linear infinite reverse}
   .fx-orbits b:nth-child(3){animation:fx-spin 11s linear infinite}
-  .turn{animation:hu-in 1.6s ease-out .3s both,tw-float 6s ease-in-out 2s infinite}
-  @keyframes tw-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .twin .t0{animation:tw-build 2.6s cubic-bezier(.3,.7,.2,1) .3s both,tw-flick 7s linear 3s infinite}
+  .twin .t1{animation:tw-glitch1 7s steps(1) 3s infinite}
+  .twin .t2{animation:tw-glitch2 7s steps(1) 3s infinite}
+  .beam{animation:tw-beam 2.6s cubic-bezier(.3,.7,.2,1) .3s both,tw-beam2 7s ease-in-out 4s infinite}
   .human img{animation:hu-in 1.4s ease-out both}
   .link i{animation:lk-dot 2s ease-in-out infinite}
   .link i:nth-child(2){animation-delay:.2s}.link i:nth-child(3){animation-delay:.4s}.link i:nth-child(4){animation-delay:.6s}.link i:nth-child(5){animation-delay:.8s}
   .link b{animation:lk-fly 2s linear infinite}
   .link b:nth-of-type(2){animation-delay:.7s}.link b:nth-of-type(3){animation-delay:1.3s}
   .tagl{animation:fx-rise .8s ease-out 1.6s both}
+  @keyframes tw-build{from{clip-path:inset(100% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+  @keyframes tw-beam{0%{top:100%;opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
+  @keyframes tw-beam2{0%,70%{top:100%;opacity:0}72%{opacity:.9}98%{opacity:.9}100%{top:2%;opacity:0}}
+  @keyframes tw-flick{0%,91%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.7}96%{opacity:1}}
+  @keyframes tw-glitch1{0%,91%,97%,100%{opacity:0;transform:none;clip-path:none}92%{opacity:.8;transform:translateX(-9px);clip-path:inset(18% 0 62% 0)}94%{opacity:.8;transform:translateX(7px);clip-path:inset(55% 0 28% 0)}}
+  @keyframes tw-glitch2{0%,92%,98%,100%{opacity:0;transform:none;clip-path:none}93%{opacity:.8;transform:translateX(10px);clip-path:inset(38% 0 44% 0)}95%{opacity:.8;transform:translateX(-6px);clip-path:inset(72% 0 10% 0)}}
   @keyframes hu-in{from{opacity:0;filter:blur(10px) brightness(1.6)}to{opacity:1;filter:none}}
   @keyframes lk-dot{0%,100%{transform:scale(.7);opacity:.45}30%{transform:scale(1.25);opacity:1}}
   @keyframes lk-fly{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 34px);opacity:0}}

@@ -31,32 +31,6 @@
     }
   }
 
-  // ---- AI twin: 36 real frames of Bolor turning her head (9 x 4 sheet). It looks toward the
-  // human by default, sweeps slowly on its own, and follows the pointer when there is one. ----
-  var turn = hero.querySelector(".turn"), N = 36, cur = 9, want = 9, ptr = false, shown = -1;
-  function show(f) {
-    f = Math.max(0, Math.min(N - 1, Math.round(f)));
-    if (f === shown) return; shown = f;
-    turn.style.backgroundPosition = (f % 9) * 12.5 + "% " + Math.floor(f / 9) * 33.3334 + "%";
-  }
-  if (turn) {
-    show(9);
-    if (!reduce) {
-      var t0 = performance.now();
-      (function loop(now) {
-        if (!ptr) want = 14 + Math.sin((now - t0) / 2600) * 11;   // idle: slow look left and right
-        cur += (want - cur) * .09; show(cur);
-        requestAnimationFrame(loop);
-      })(t0);
-      hero.addEventListener("pointermove", function (e) {
-        if (e.pointerType === "touch") return;
-        var r = hero.getBoundingClientRect();
-        ptr = true; want = ((e.clientX - r.left) / r.width) * (N - 1);
-      });
-      hero.addEventListener("pointerleave", function () { ptr = false; });
-    }
-  }
-
   // ---- Tilt + spotlight (mouse only) ----
   if (reduce || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   var raf = 0, ev = null;
