@@ -2,3 +2,15 @@
   Cache-Control: public, max-age=300
 /blog/*.js
   Cache-Control: public, max-age=300
+/club/*.css
+  Cache-Control: public, max-age=300
+/club/*.js
+  Cache-Control: public, max-age=300
+/css/*
+  Cache-Control: public, max-age=300
+/js/hero-fx.js
+  Cache-Control: public, max-age=300
+
+
+/js/particle-reveal.js
+  Cache-Control: public, max-age=300
