@@ -1,0 +1,122 @@
+/* Home hero effects: moving grid floor, aurora, cursor spotlight, the human + wireframe-twin stage,
+   outlined + shining name, typed terminal line. Layered over the base hero styles in index.html. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.hero{isolation:isolate;--mx:70%;--my:30%;--rx:0deg;--ry:0deg;--px:0px;--py:0px}
+.hero::before{background:var(--navy)}
+.hero::after{display:none}
+.fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fx i,.fx b{position:absolute;display:block}
+.fx-aurora{inset:-20%;background:
+  radial-gradient(38% 46% at 18% 30%,rgba(124,92,255,.38),transparent 70%),
+  radial-gradient(30% 40% at 82% 18%,rgba(198,244,50,.13),transparent 70%),
+  radial-gradient(40% 50% at 70% 90%,rgba(43,107,255,.22),transparent 70%);filter:blur(30px)}
+.fx-grid{left:-60%;right:-60%;bottom:0;height:62%;transform-origin:50% 100%;transform:perspective(420px) rotateX(58deg);
+  background:
+    linear-gradient(rgba(198,244,50,.34) 2px,transparent 2px) 0 0/64px 64px,
+    linear-gradient(90deg,rgba(124,92,255,.5) 2px,transparent 2px) 0 0/64px 64px;
+  -webkit-mask-image:linear-gradient(transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(transparent 0%,#000 55%,#000 100%);opacity:.75}
+.fx-spot{inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(198,244,50,.10),transparent 65%)}
+.fx-orbits{position:absolute;right:-170px;top:-190px;width:620px;height:620px;transform:translate(calc(var(--px)*-1.6),calc(var(--py)*-1.6))}
+.fx-orbits b{inset:0;border-radius:50%;border:1px solid rgba(124,92,255,.38)}
+.fx-orbits b:nth-child(2){inset:90px;border-color:rgba(198,244,50,.22);border-style:dashed}
+.fx-orbits b:nth-child(3){inset:180px;border-color:rgba(255,255,255,.14)}
+.fx-orbits b::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-5px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px rgba(198,244,50,.7)}
+.fx-orbits b:nth-child(1)::after{background:var(--vio);box-shadow:0 0 14px 3px rgba(124,92,255,.8)}
+.fx-orbits b:nth-child(3)::after{background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.7);width:6px;height:6px;top:-3px;margin-left:-3px}
+.hero>.wrap,.hero>nav{position:relative;z-index:1}
+.hero nav.tabs{background:rgba(11,12,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* stage: Bolor on the left, her wireframe twin on the right, a data link between them */
+.hero .main{display:block;padding:10px 0 56px;text-align:center}
+.stage{position:relative;height:clamp(250px,43vw,500px);perspective:1100px;transform-style:preserve-3d;margin:0 -40px;width:calc(100% + 80px);
+  -webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+.lay{position:absolute;bottom:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.lay img{display:block;height:100%;width:auto}
+.lay.human{left:0;transform:translate3d(calc(var(--px)*1.4),calc(var(--py)*.7),0) rotateY(calc(var(--ry)*.35))}
+.lay.twin{right:0;transform-origin:60% 50%;transform:translate3d(calc(var(--px)*-2.2),calc(var(--py)*-1),0) rotateY(calc(var(--ry)*1.6 - 6deg)) rotateX(calc(var(--rx)*.6))}
+.twin img{filter:drop-shadow(0 0 10px rgba(198,244,50,.55)) drop-shadow(0 0 26px rgba(124,92,255,.5))}
+.twin .t1,.twin .t2{position:absolute;left:0;top:0;opacity:0;mix-blend-mode:screen}
+.twin .t1{filter:hue-rotate(70deg) saturate(2)}
+.twin .t2{filter:hue-rotate(-60deg) saturate(2)}
+.beam{position:absolute;left:-6%;right:-6%;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold) 25%,#fff 50%,var(--gold) 75%,transparent);box-shadow:0 0 22px 5px rgba(198,244,50,.55);opacity:0}
+.tagl{position:absolute;top:13%;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--gold);white-space:nowrap;padding:4px 9px;border:1px solid rgba(198,244,50,.45);border-radius:4px;background:rgba(11,12,14,.55)}
+.human .tagl{left:72%;color:#fff;border-color:rgba(255,255,255,.4)}
+.twin .tagl{right:74%}
+.link{position:absolute;left:35%;right:33%;top:68%;height:14px;display:flex;justify-content:space-between;align-items:center}
+.link::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(198,244,50,.5),rgba(124,92,255,.6),transparent)}
+.link i{position:relative;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px 4px rgba(198,244,50,.6)}
+.link b{position:absolute;top:50%;left:0;width:34px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0}
+.human canvas.mat{position:absolute;left:0;top:0;width:170%;height:100%;display:none;pointer-events:none}
+.human.mat-on{cursor:pointer}
+.human.mat-on img{animation:none!important}
+.lead-text{position:relative;margin-top:clamp(-150px,-11vw,-40px)}
+.hero .reach{justify-content:center}
+.fx-orbits{display:none}
+
+/* name */
+.kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(198,244,50,.4);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:18px;background:rgba(198,244,50,.06)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(198,244,50,.7)}
+.hero h1{font-size:clamp(38px,7vw,80px);line-height:1;letter-spacing:-.015em}
+.hero h1 .ln{display:block;padding:.04em 0}
+.hero h1 .solid{background:linear-gradient(100deg,#F5F7FB 0%,#F5F7FB 42%,var(--gold) 50%,#F5F7FB 58%,#F5F7FB 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .line{color:transparent;-webkit-text-stroke:1.5px rgba(245,247,251,.85)}
+.title{font-size:20px;margin-top:18px}
+.typed{margin:14px 0 0;min-height:1.6em;font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--gold)}
+.typed::before{content:">_ ";color:var(--vio)}
+.typed::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--gold)}
+.reach{gap:10px 12px;margin-top:28px}
+.reach a{padding:9px 16px 9px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.reach a span{border:0;padding:0}
+.reach a:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(198,244,50,.08);box-shadow:0 10px 30px -8px rgba(198,244,50,.45)}
+
+@media (max-width:700px){
+  .hero .main{padding:6px 0 44px}
+  .stage{margin:0 -24px;width:calc(100% + 48px);height:62vw}
+  .tagl{font-size:9px;padding:2px 6px;top:8%}
+  .link{top:70%;left:37%;right:35%}.link i{width:7px;height:7px}
+  .lead-text{margin-top:-18px}
+  .reach a{padding:8px 13px 8px 10px;font-size:14px}
+  .typed{font-size:13px}
+  .kicker{font-size:11px;letter-spacing:.04em;padding:5px 12px 5px 9px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fx-aurora{animation:fx-drift 18s ease-in-out infinite alternate}
+  .fx-grid{animation:fx-floor 2.4s linear infinite}
+  .fx-orbits b:nth-child(1){animation:fx-spin 26s linear infinite}
+  .fx-orbits b:nth-child(2){animation:fx-spin 18s linear infinite reverse}
+  .fx-orbits b:nth-child(3){animation:fx-spin 11s linear infinite}
+  .twin .t0{animation:tw-build 2.6s cubic-bezier(.3,.7,.2,1) .3s both,tw-flick 7s linear 3s infinite}
+  .twin .t1{animation:tw-glitch1 7s steps(1) 3s infinite}
+  .twin .t2{animation:tw-glitch2 7s steps(1) 3s infinite}
+  .beam{animation:tw-beam 2.6s cubic-bezier(.3,.7,.2,1) .3s both,tw-beam2 7s ease-in-out 4s infinite}
+  .human img{animation:hu-in 1.4s ease-out both}
+  .link i{animation:lk-dot 2s ease-in-out infinite}
+  .link i:nth-child(2){animation-delay:.2s}.link i:nth-child(3){animation-delay:.4s}.link i:nth-child(4){animation-delay:.6s}.link i:nth-child(5){animation-delay:.8s}
+  .link b{animation:lk-fly 2s linear infinite}
+  .link b:nth-of-type(2){animation-delay:.7s}.link b:nth-of-type(3){animation-delay:1.3s}
+  .tagl{animation:fx-rise .8s ease-out 1.6s both}
+  @keyframes tw-build{from{clip-path:inset(100% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+  @keyframes tw-beam{0%{top:100%;opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
+  @keyframes tw-beam2{0%,70%{top:100%;opacity:0}72%{opacity:.9}98%{opacity:.9}100%{top:2%;opacity:0}}
+  @keyframes tw-flick{0%,91%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.7}96%{opacity:1}}
+  @keyframes tw-glitch1{0%,91%,97%,100%{opacity:0;transform:none;clip-path:none}92%{opacity:.8;transform:translateX(-9px);clip-path:inset(18% 0 62% 0)}94%{opacity:.8;transform:translateX(7px);clip-path:inset(55% 0 28% 0)}}
+  @keyframes tw-glitch2{0%,92%,98%,100%{opacity:0;transform:none;clip-path:none}93%{opacity:.8;transform:translateX(10px);clip-path:inset(38% 0 44% 0)}95%{opacity:.8;transform:translateX(-6px);clip-path:inset(72% 0 10% 0)}}
+  @keyframes hu-in{from{opacity:0;filter:blur(10px) brightness(1.6)}to{opacity:1;filter:none}}
+  @keyframes lk-dot{0%,100%{transform:scale(.7);opacity:.45}30%{transform:scale(1.25);opacity:1}}
+  @keyframes lk-fly{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 34px);opacity:0}}
+  .kicker::before{animation:fx-pulse 2s ease-out infinite}
+  .typed::after{animation:fx-blink 1s steps(1) infinite}
+  .hero h1 .solid{animation:fx-shine 5.5s ease-in-out 1s infinite}
+  .hero h1 .ln{animation:fx-rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .ln:nth-child(2){animation-delay:.14s}
+  @keyframes fx-drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+  @keyframes fx-floor{to{background-position:0 64px,0 64px}}
+  @keyframes fx-spin{to{transform:rotate(360deg)}}
+  @keyframes fx-ang{to{--ang:360deg}}
+  @keyframes fx-scan{0%{top:-30%;opacity:0}8%{opacity:1}40%{top:104%;opacity:1}41%,100%{top:104%;opacity:0}}
+  @keyframes fx-float{50%{margin-top:-8px}}
+  @keyframes fx-pulse{to{box-shadow:0 0 0 10px rgba(198,244,50,0)}}
+  @keyframes fx-blink{50%{opacity:0}}
+  @keyframes fx-shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+  @keyframes fx-rise{from{opacity:0;transform:translateY(40px) skewY(4deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+}

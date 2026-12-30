@@ -9,7 +9,7 @@
 
   var SITES = [
     { id: 'home', host: 'aigeek.mn',       url: 'https://aigeek.mn/',       mn: 'AI Geek', en: 'AI Geek', live: false },
-    { id: 'club', host: 'club.aigeek.mn',  url: 'https://club.aigeek.mn/',  mn: 'Клуб',    en: 'Club',    live: false },
+    { id: 'club', host: 'club.aigeek.mn',  url: 'https://bolor.aigeek.mn/club/', mn: 'Клуб', en: 'Club',    live: true  }, // change url to https://club.aigeek.mn/ once that address is connected
     { id: 'news', host: 'news.aigeek.mn',  url: 'https://news.aigeek.mn/',  mn: 'Мэдээ',   en: 'News',    live: true  },
     { id: 'bolor', host: 'bolor.aigeek.mn', url: 'https://bolor.aigeek.mn/', mn: 'Болор',  en: 'Bolor',   live: true  }
   ];
