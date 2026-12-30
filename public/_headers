@@ -2,6 +2,11 @@
   Cache-Control: public, max-age=300
 /blog/*.js
   Cache-Control: public, max-age=300
+<<<<<<< HEAD
+/shared/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+=======
 /club/*.css
   Cache-Control: public, max-age=300
 /club/*.js
@@ -14,3 +19,4 @@
 
 /js/particle-reveal.js
   Cache-Control: public, max-age=300
+>>>>>>> origin/main
