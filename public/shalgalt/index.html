@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Танай сайтыг AI уншиж чадах уу? Үнэгүй шалгалт — AI Geek</title>
+<link rel="canonical" href="https://bolor.aigeek.mn/shalgalt/">
+<meta name="description" content="Сайтынхаа хаягийг оруулаад AI crawler-ууд хаагдсан эсэх, sitemap, бүтэцлэгдсэн өгөгдөл зэрэг 8 зүйлийг нэг минутад үнэгүй шалгуулаарай.">
+<meta property="og:title" content="Танай сайтыг AI уншиж чадах уу? Үнэгүй шалгалт">
+<meta property="og:description" content="Сайтын хаягаа оруулаад AI-д уншигдах техникийн бэлэн байдлаа 100 оноогоор хараарай.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bolor.aigeek.mn/shalgalt/">
+<meta property="og:image" content="https://bolor.aigeek.mn/img/bolor.jpg">
+<meta property="og:locale" content="mn_MN">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebApplication",
+"@id": "https://bolor.aigeek.mn/shalgalt/#app",
+"name": "AI Geek шалгалт",
+"url": "https://bolor.aigeek.mn/shalgalt/",
+"inLanguage": "mn",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Any",
+"offers": {"@type": "Offer", "price": "0", "priceCurrency": "MNT"},
+"author": {"@id": "https://bolor.aigeek.mn/#person"},
+"publisher": {"@id": "https://bolor.aigeek.mn/#aigeek"}
+},
+{
+"@type": "Person",
+"@id": "https://bolor.aigeek.mn/#person",
+"name": "Bolortsetseg Davaasuren",
+"alternateName": "Даваасүрэнгийн Болорцэцэг",
+"url": "https://bolor.aigeek.mn/"
+},
+{
+"@type": "Organization",
+"@id": "https://bolor.aigeek.mn/#aigeek",
+"name": "AI Geek"
+}
+]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=6">
+<style>
+.checker{margin:26px 0 8px;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.checker label{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 240px;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font:inherit;font-family:"JetBrains Mono",monospace;font-size:16px}
+.row input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row button{border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--gold);color:#111214;padding:12px 22px;border-radius:6px}
+.row button:disabled{opacity:.55;cursor:progress}
+.row button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:10px 0 0}
+.msg{margin:16px 0 0;padding:12px 14px;border-radius:6px;border:1px solid var(--line);font-size:16px}
+.msg.err{border-color:#FF8A7A;color:#FFB4A8}
+#result{margin-top:34px}
+.scorebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:22px;border:2px solid var(--on-navy);box-shadow:6px 6px 0 var(--vio);margin-bottom:30px}
+.score{font-family:"Oswald",sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.score small{font-size:24px;color:var(--muted);font-weight:500}
+.scoretext{flex:1 1 260px}
+.scoretext .host{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--muted);word-break:break-all}
+.scoretext p{margin:6px 0 0}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:grid;grid-template-columns:92px 1fr auto;gap:6px 14px;align-items:start;border-top:1px solid var(--line);padding:16px 0;margin:0}
+.badge{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:4px;text-align:center;border:1px solid}
+.badge.pass{color:var(--gold);border-color:var(--gold)}
+.badge.warn{color:#FFC857;border-color:#FFC857}
+.badge.fail{color:#FF8A7A;border-color:#FF8A7A}
+.checks b{font-weight:600}
+.checks p{grid-column:2 / -1;margin:0;color:var(--muted);font-size:16px}
+.pts{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#result:focus{outline:none}
+#result table{min-width:540px}
+#result td .badge{display:inline-block;white-space:nowrap}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--vio);padding-left:14px;margin:26px 0 0}
+.how li{margin-bottom:6px}
+@media (max-width:520px){
+  .checks li{grid-template-columns:1fr auto}
+  .checks .badge{grid-column:1 / -1;justify-self:start}
+  .checks p{grid-column:1 / -1}
+  .score{font-size:60px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #result.show{animation:rise .35s ease-out}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-label="AI Geek by Bolortsetseg"><i>&gt;_ AI</i><b>GEEK</b><small>BY BOLORTSETSEG · MN</small></a>
+    <nav aria-label="Үндсэн цэс"><a href="/">Нүүр</a><a href="/blog/">Нийтлэл</a><a href="/shalgalt/" aria-current="page">Шалгалт</a></nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <nav class="crumbs" aria-label="Байршил"><a href="/">Нүүр</a> / Шалгалт</nav>
+  <h1>Танай сайтыг AI уншиж чадах уу?</h1>
+  <p class="meta">AI Geek шалгалт · үнэгүй · нэг минут</p>
+  <p class="lead">Сайтынхаа хаягийг оруулаарай. AI crawler-ууд хаагдсан эсэх, агуулга уншигдах эсэх зэрэг 8 зүйлийг шалгаж, 100 оноогоор дүгнэнэ.</p>
+
+  <form class="checker" id="form" novalidate>
+    <label for="url">Сайтын хаяг</label>
+    <div class="row">
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.mn" required>
+      <button id="go" type="submit">Шалгах</button>
+    </div>
+    <p class="hint">Зөвхөн нээлттэй 4 хаягийг уншина: нүүр хуудас, robots.txt, sitemap.xml, llms.txt. Оруулсан хаяг, үр дүнг хадгалахгүй.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <section id="result" hidden aria-label="Шалгалтын дүн"></section>
+
+  <article>
+    <h2>Юуг шалгадаг вэ?</h2>
+    <ol class="how">
+      <li>Нүүр хуудас нээлттэй, HTTPS-тэй эсэх</li>
+      <li>Хайлтад индекслэгдэхийг хориглосон эсэх (noindex)</li>
+      <li>robots.txt нь ChatGPT, Claude, Perplexity, Google, Bing-ийн crawler-уудыг хааж байгаа эсэх</li>
+      <li>Агуулга JavaScript ажиллуулахгүйгээр уншигдах эсэх</li>
+      <li>Гарчиг, тайлбар бичигдсэн эсэх</li>
+      <li>Байгууллагыг тодорхойлсон бүтэцлэгдсэн өгөгдөл (JSON-LD) байгаа эсэх</li>
+      <li>Sitemap байгаа эсэх</li>
+      <li>Суурь тэмдэглэгээ: canonical, хэл, үндсэн гарчиг</li>
+    </ol>
+    <p>llms.txt файл байгаа эсэхийг мөн харуулна, гэхдээ оноонд оруулдаггүй. Google энэ файлыг өөрийн хайлтад шаардлагагүй гэж бичсэн. Дэлгэрэнгүйг <a href="/blog/aeo-geo-gej-yu-ve/">AEO, GEO гэж юу вэ</a> нийтлэлээс уншаарай.</p>
+
+    <h2>Оноо юу хэлэх вэ?</h2>
+    <p>Оноо нь AI танай сайтыг техникийн хувьд уншиж чадах эсэхийг л хэмжинэ. Өндөр оноо авлаа гээд AI танай брэндийг санал болгоно гэсэн баталгаа биш. AI-ийн хариултыг хэн ч хянадаггүй.</p>
+    <p>Энэ бол автомат шалгалт. Зарим сайт автомат хандалтыг хаадаг тул үр дүн дутуу гарч болно. AI танай байгууллагын тухай яг юу гэж хариулж байгааг мэдэхийн тулд бодит асуултаар хэмжих хэрэгтэй.</p>
+  </article>
+
+  <aside class="cta">
+    <p>AI танай байгууллагын тухай юу гэж хариулж байгааг бодит асуултаар хэмжүүлмээр байна уу?</p>
+    <a class="btn" id="mail" href="mailto:bolor@aigeek.mn?subject=AI%20Geek%20%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82">bolor@aigeek.mn</a>
+  </aside>
+</main>
+
+<footer class="foot"><div class="wrap">© 2026 Даваасүрэнгийн Болорцэцэг · <a href="/">bolor.aigeek.mn</a></div></footer>
+
+<script>
+(function () {
+  var form = document.getElementById("form");
+  var input = document.getElementById("url");
+  var button = document.getElementById("go");
+  var status = document.getElementById("status");
+  var result = document.getElementById("result");
+  var mail = document.getElementById("mail");
+  var LABEL = { pass: "САЙН", warn: "АНХААР", fail: "ДУТУУ" };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function setStatus(text, isError) {
+    status.textContent = "";
+    if (!text) return;
+    status.appendChild(el("p", "msg" + (isError ? " err" : ""), text));
+  }
+
+  function verdict(score) {
+    if (score >= 85) return "Техникийн суурь сайн байна. Дараагийн алхам нь AI бодит асуултад юу гэж хариулж байгааг хэмжих.";
+    if (score >= 60) return "Суурь нь байгаа, гэхдээ засах зүйл үлджээ. Доорх «АНХААР», «ДУТУУ» мөрүүдээс эхлээрэй.";
+    return "AI танай сайтыг уншихад саад байна. Доорх «ДУТУУ» мөрүүдийг эхэлж засаарай.";
+  }
+
+  function botTable(bots) {
+    var wrap = el("div", "table-scroll");
+    var table = el("table");
+    var head = el("thead");
+    var hr = el("tr");
+    ["Crawler", "Төлөв", "Эзэмшигч", "Зориулалт"].forEach(function (h) {
+      var th = el("th", null, h);
+      th.scope = "col";
+      hr.appendChild(th);
+    });
+    head.appendChild(hr);
+    table.appendChild(head);
+    var body = el("tbody");
+    bots.forEach(function (b) {
+      var tr = el("tr");
+      var th = el("th", null, b.ua);
+      th.scope = "row";
+      tr.appendChild(th);
+      var td = el("td");
+      td.appendChild(el("span", "badge " + (b.allowed ? "pass" : "fail"), b.allowed ? "НЭЭЛТТЭЙ" : "ХААСАН"));
+      tr.appendChild(td);
+      tr.appendChild(el("td", null, b.owner));
+      tr.appendChild(el("td", null, b.use));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function render(data) {
+    result.textContent = "";
+
+    if (!data.reachable) {
+      result.appendChild(el("h2", null, "Шалгаж чадсангүй"));
+      result.appendChild(el("p", null, data.message || "Сайтад хандаж чадсангүй."));
+      if (data.bots) {
+        result.appendChild(el("p", null, "robots.txt файлыг уншиж чадсан тул crawler-уудын төлөвийг харуулж байна."));
+        result.appendChild(botTable(data.bots));
+      }
+    } else {
+      var box = el("div", "scorebox");
+      var score = el("div", "score", String(data.score));
+      score.appendChild(el("small", null, " / 100"));
+      score.setAttribute("aria-label", "Оноо: 100-аас " + data.score);
+      box.appendChild(score);
+      var text = el("div", "scoretext");
+      text.appendChild(el("div", "host", data.host));
+      text.appendChild(el("p", null, verdict(data.score)));
+      box.appendChild(text);
+      result.appendChild(box);
+
+      result.appendChild(el("h2", null, "Шалгасан 8 зүйл"));
+      var list = el("ul", "checks");
+      data.checks.forEach(function (c) {
+        var li = el("li");
+        li.appendChild(el("span", "badge " + c.status, LABEL[c.status] || c.status));
+        li.appendChild(el("b", null, c.title));
+        li.appendChild(el("span", "pts", c.points + " / " + c.max));
+        li.appendChild(el("p", null, c.detail));
+        list.appendChild(li);
+      });
+      result.appendChild(list);
+
+      result.appendChild(el("h2", null, "AI crawler-уудын төлөв"));
+      result.appendChild(botTable(data.bots));
+
+      result.appendChild(
+        el(
+          "p",
+          "note",
+          "llms.txt: " +
+            (data.info.llmsTxt ? "байна" : "алга") +
+            " (оноонд орохгүй). Оноо нь зөвхөн техникийн уншигдах байдлыг хэмжинэ, AI танай брэндийг санал болгох баталгаа биш."
+        )
+      );
+    }
+
+    mail.href =
+      "mailto:bolor@aigeek.mn?subject=" +
+      encodeURIComponent("AI Geek шалгалт: " + data.host);
+
+    result.hidden = false;
+    result.classList.remove("show");
+    void result.offsetWidth;
+    result.classList.add("show");
+    result.setAttribute("tabindex", "-1");
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var value = input.value.trim();
+    if (!value) {
+      setStatus("Сайтын хаягаа оруулна уу. Жишээ нь: example.mn", true);
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Шалгаж байна…";
+    setStatus("Сайтыг уншиж байна. 10 орчим секунд болж магадгүй.");
+
+    fetch("/api/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: value })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (out) {
+        if (!out.ok) {
+          setStatus(out.data.message || "Шалгалт амжилтгүй боллоо. Дахин оролдоно уу.", true);
+          return;
+        }
+        setStatus("");
+        render(out.data);
+      })
+      .catch(function () {
+        setStatus("Шалгалтын үйлчилгээтэй холбогдож чадсангүй. Түр хүлээгээд дахин оролдоно уу.", true);
+      })
+      .then(function () {
+        button.disabled = false;
+        button.textContent = "Шалгах";
+      });
+  });
+})();
+</script>
+<script src="/js/space-bg.js?v=1" defer></script>
+</body>
+</html>
